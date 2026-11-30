@@ -5,9 +5,10 @@
   ...
 }: let
   inherit (vars) username flakePath;
+  relDir = pkgs.lib.removePrefix (toString inputs.self) (toString ./.);
 in {
   home-manager.users.${username} = {config, ...}: let
-    link = name: config.lib.file.mkOutOfStoreSymlink "${flakePath}/module/common/cli/maki/${name}";
+    link = name: config.lib.file.mkOutOfStoreSymlink "${flakePath}${relDir}/${name}";
   in {
     home.packages = [
       (inputs.maki.packages.${pkgs.stdenv.hostPlatform.system}.default)

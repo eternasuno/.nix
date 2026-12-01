@@ -1,6 +1,6 @@
 # Skill maintenance
 
-Read only when a skill-change proposal or authorized skill edit is needed, after the main skill's invocation gate is satisfied. Not for routine memory updates; the conditions below do not trigger `self-improving` by themselves.
+The conditions below do not trigger `self-improving` by themselves; the main skill's invocation gate must already be satisfied.
 
 ## Proposal gate
 

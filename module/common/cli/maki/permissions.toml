@@ -13,6 +13,24 @@ default = "allow"
 [mcp.context7]
 default = "allow"
 
+[read]
+allow = ["/tmp/**"]
+
+[write]
+allow = ["/tmp/**"]
+
+[edit]
+allow = ["/tmp/**"]
+
+[multiedit]
+allow = ["/tmp/**"]
+
+[edit_lines]
+allow = ["/tmp/**"]
+
+[insert_lines]
+allow = ["/tmp/**"]
+
 [bash]
 default = "allow"
 

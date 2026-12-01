@@ -1,22 +1,17 @@
-# Troubleshooting — Common Mistakes
+# Troubleshooting
 
-Read this when something looks wrong in the output (rendering, layout, edges, URL).
+Structural errors (root cells, IDs, references, self-closing edges, comments) are rejected by `encode_url.py`; this table covers problems that pass validation.
 
-| Mistake | Fix |
+| Symptom | Fix |
 |---------|-----|
-| Missing `id="0"` and `id="1"` root cells | Always include both at the top of `<root>` |
-| Shapes not connected | `source` and `target` on edge must match existing shape `id` values |
-| Self-closing edge `mxCell` (`<mxCell ... edge="1" />`) | Use the expanded form with `<mxGeometry relative="1" as="geometry" />` child — self-closing edges won't render |
-| Any XML comment | Remove it; generated files must not contain comments |
-| Special characters in `value` | Use XML entities: `&amp;` `&lt;` `&gt;` `&quot;` |
-| Literal `\n` in label text | Use `&#xa;` for line breaks in `value` attributes |
-| Overlapping shapes | Scale spacing with complexity (200–350px); leave routing corridors |
-| Edges crossing through shapes | Add waypoints, distribute entry/exit points, or increase spacing |
-| Arrowhead overlaps bend | Final edge segment before target must be ≥20px — increase spacing or add waypoints |
-| Shape renders as a blank box | A guessed `shape=mxgraph.*` name doesn't exist — replace with a cheatsheet shape from `shapes.md` |
-| Browser URL opens a blank/empty diagram | The `#create=…` fragment was lost (shell stripped it at `#`/`&`). Never pass the URL through a shell that truncates fragments; give it to the user verbatim |
-| URL is extremely long (over ~8 KB) | Browsers, shells, or chat clients may truncate it; deliver the `.drawio` file instead |
-| CJK/emoji labels throw "URI malformed" | The script handles encoding — if a hand-built URL fails, regenerate it with `scripts/encode_url.py` |
-| Label text shows entities raw | `html=1` is missing from the cell style — all text-bearing cells need it |
+| Label shows raw entities or markup | Add `html=1` to the cell style |
+| Literal `\n` in a label | Use `&#xa;` inside `value` |
+| Broken text around `&`, `<`, `>`, `"` | Escape as `&amp;` `&lt;` `&gt;` `&quot;` |
+| Shape renders as a blank box | Guessed `shape=mxgraph.*` name; replace with a style from `shapes.md` |
+| Overlapping shapes | Use the spacing table in `xml-authoring.md`; leave routing corridors |
+| Edges cross shapes | Add waypoints, distribute entry/exit points, or increase spacing |
+| Arrowhead overlaps a bend | Make the final segment ≥20px: more spacing or waypoints |
+| URL opens an empty diagram | The `#create=…` fragment was cut at `#` or `&` by a shell; pass the URL verbatim |
+| Hand-built URL fails on CJK/emoji ("URI malformed") | Regenerate with `encode_url.py` |
 
-If a URL still fails after these fixes, deliver the `.drawio` file and let the user open it in the diagrams.net editor, which is the final validator.
+If a URL still fails, deliver the `.drawio` file; the diagrams.net editor is the final validator.

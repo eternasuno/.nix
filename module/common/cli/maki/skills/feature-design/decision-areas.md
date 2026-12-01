@@ -14,20 +14,14 @@ Investigate in the repository before asking the user: relevant modules, abstract
 
 Resolve only implementation-shaping decisions: state model, data ownership, and persistence strategy; communication mechanism, concurrency model, synchronization, and consistency guarantees; retry/failure semantics and caching; security boundaries and performance requirements; migration and compatibility behavior.
 
-Detailed structural modeling belongs to system design, not the product-question checklist, unless it changes a major feature decision. Existing conventions and reversible local choices may be selected from evidence without user approval.
-
 ## Dependencies and Libraries
 
 For each potentially new dependency, check whether an existing project dependency or platform/standard-library capability already solves the problem; otherwise evaluate candidate libraries for project compatibility, maintenance status, API quality, runtime/build cost, and lock-in versus custom implementation.
 
-Default preference (bias, not an absolute rule): existing project capabilities → existing abstractions/conventions → platform/standard library → focused external dependencies → new custom infrastructure.
+Default preference (bias, not an absolute rule): platform/standard library → existing project dependencies and conventions → focused external dependency → new custom infrastructure.
 
 ## Delivery and Verification
 
 Determine as relevant: acceptance criteria (normal, boundary, and failure cases); migration, rollout, compatibility, and observability requirements; required categories of tests.
 
-Acceptance criteria should describe observable behavior and be specific enough to verify; prefer Gherkin (`Given`/`When`/`Then`) scenarios for multi-step user flows and end-to-end acceptance cases.
-
-## Completion Check
-
-Done when user-visible behavior, major constraints, and acceptance are clear; local implementation details may remain open. Where relevant, confirm that existing-system constraints, dependency decisions, compatibility/migration needs, material risks, and deferred decisions are recorded.
+Acceptance criteria describe observable behavior specifically enough to verify.

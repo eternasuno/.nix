@@ -1,5 +1,4 @@
 {
-  "$schema": "../schema.json",
   "name": "corporate",
   "version": 1,
   "default": false,

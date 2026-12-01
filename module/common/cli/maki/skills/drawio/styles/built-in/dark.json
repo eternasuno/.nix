@@ -1,5 +1,4 @@
 {
-  "$schema": "../schema.json",
   "name": "dark",
   "version": 1,
   "default": false,

@@ -5,60 +5,38 @@ description: Live Excalidraw canvas creation and element-level editing. Use when
 
 # Excalidraw
 
-Use for live-canvas Excalidraw work: iterative visual refinement, precise element editing, screenshots, image export, and `.excalidraw` round trips. Draw.io XML and diagrams.net links belong to the `drawio` skill.
+Live-canvas work: iterative refinement, precise element editing, screenshots, image export, and `.excalidraw` round trips. Draw.io XML and diagrams.net links belong to `drawio`.
 
-## Choose an interface
+## Interface and resources
 
 1. Prefer Excalidraw MCP tools when available.
-2. Otherwise use an available compatible CLI. If none is installed, use `npx -y mcp-excalidraw-server <command>` only when network/package execution is permitted; do not silently install persistently.
-3. Use REST only as a last resort; see `references/cheatsheet.md`.
+2. Otherwise use an installed compatible CLI, or `npx -y mcp-excalidraw-server <command>` only when network/package execution is permitted; never install persistently without asking.
+3. Use REST only as a last resort.
 
-Canvas-touching, screenshot, image-export, Mermaid, and viewport operations need an open browser tab. The CLI uses `http://127.0.0.1:3000` by default; see the cheatsheet for options and exit codes.
+Read only the relevant sections of `references/cheatsheet.md` for CLI/MCP/REST syntax, snapshots, server options, export, exit codes, or troubleshooting; check the active tool version.
 
-Record existing services/tabs and resources started by this task. Preserve user-owned resources and unrelated canvas content. Clean up task-created resources unless delivery needs them; disclose retained resources.
+Canvas-touching, screenshot, image-export, Mermaid, and viewport operations need an open browser tab. Before work, run `status` and record pre-existing services and tabs. Preserve user-owned resources and unrelated canvas content; stop only what this task started unless delivery needs it, and disclose what remains running.
 
-## Choose a creation mode
+## Creation mode
 
-- Use Mermaid when the input is already Mermaid or maps cleanly to a standard flowchart, sequence, or ER diagram.
-- Create elements directly for custom architecture, annotated cloud diagrams, exact coordinates, or layouts Mermaid cannot express well.
+- Mermaid when the input is Mermaid or maps cleanly to a standard flowchart, sequence, or ER diagram.
+- Direct elements for custom architecture, annotated cloud diagrams, exact coordinates, or layouts Mermaid expresses poorly.
 
-## Required workflow
+## Workflow
 
-1. Check the available service/browser state and inspect or plan the coordinate grid before creating elements.
-2. Create shapes with stable IDs, then create arrows bound to those IDs. For complex diagrams, create in meaningful batches.
-3. After each meaningful batch, take a screenshot and actually view it.
-4. Check the quality gate below. If any issue appears, stop, fix it, and re-screenshot before continuing.
-5. Export locally by default. Upload externally (`share` / `export_to_excalidraw_url`) only when the user explicitly requests it and the authorized content scope is clear. Export or share only after the final screenshot passes.
-
-For an existing diagram, run `describe` first; locate elements by stable ID or label, never by coordinates alone. Update, then screenshot again. Bound arrows reroute when their endpoints move or resize. Save a snapshot before risky changes.
+1. Plan the coordinate grid: `(0, 0)` is top-left, x grows right, y grows down. Shape width `max(160, labelCharCount * 12)`, height about 60px for one line, 80px for two.
+2. Create shapes with stable IDs, then arrows bound to them (`text` on shapes, `startElementId`/`endElementId` on arrows in CLI/MCP; raw REST formats differ — see the cheatsheet). Build complex diagrams in meaningful batches.
+3. After each batch, take a screenshot and actually view it. If the quality gate fails, fix and re-screenshot before continuing.
+4. To edit an existing diagram, run `describe` first and locate elements by stable ID or label, never coordinates alone. Save a snapshot before risky changes. Bound arrows reroute when endpoints move.
+5. Export locally by default. Upload externally (`share`, `export_to_excalidraw_url`) only on explicit user request with a clear content scope, and only after the final screenshot passes.
 
 ## Quality gate
 
-Check every batch and the final result:
-
-- Text is fully visible; body text is at least 16px and titles at least 20px.
-- Shapes do not overlap; zones contain children with about 50px padding.
-- Keep at least 40px between elements, and reserve 120px or more for labeled arrows.
-- Arrows do not cross unrelated elements; use waypoints, curved routes, or elbowed routes around obstacles.
+- Text fully visible; body ≥16px, titles ≥20px. Solid fills for shapes, dashed strokes for zones or async flows.
+- No overlapping shapes; zones contain children with about 50px padding; ≥40px between elements and ≥120px where arrows carry labels.
+- Arrows do not cross unrelated elements: add curved routes for fan-out or gentle detours and elbowed routes for cross-lane paths; route around zones along the perimeter instead of long diagonals.
 - Arrow labels are short and necessary; omit them on dense diagrams.
-- Large background zones do not use bound `text` or `label.text`; use an independent text element near the top edge.
-- Avoid long diagonal cross-zone arrows; route along the perimeter.
+- Large background zones use an independent text element near the top edge, not bound `text`/`label.text`.
+- If bound text appears duplicated, inspect text elements with `containerId` and let auto-sync settle before cleaning up.
 
-## Layout baseline
-
-- Coordinates use `(0, 0)` at the upper-left; x increases right and y increases down.
-- Shape width: `max(160, labelCharCount * 12)`; height about 60px for one line, 80px for two.
-- Use solid fills for crisp shapes and dashed strokes for zones or asynchronous flows.
-- Use `text` on shapes and `startElementId` / `endElementId` on arrows in CLI/MCP input. Raw REST uses the stricter formats documented in the cheatsheet.
-
-## Arrow routing
-
-When a straight arrow would cross an unrelated element, add intermediate points: curved routes for fan-out or gentle detours, elbowed routes for cross-lane or right-angle paths. Keep routes outside other zones when possible.
-
-If bound text appears duplicated, inspect text elements with `containerId`, and let canvas auto-sync settle before cleaning up.
-
-## Reference
-
-Read only the relevant sections of `references/cheatsheet.md` when choosing CLI/MCP syntax, using REST/raw formats, managing snapshots/server options, exporting, or troubleshooting. Check the active tool version.
-
-Done when the requested diagram/export is delivered, the final screenshot has been inspected, and unrelated canvas content and user work are preserved. If no browser tab is available, visual verification is blocked: report it as unverified and do not claim complete success.
+Done when the requested diagram or export is delivered, the final screenshot has been inspected, and unrelated canvas content and user work are preserved. Without a browser tab, visual verification is blocked: report the result as unverified, not complete.

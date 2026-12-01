@@ -2,8 +2,6 @@
 
 A **style preset** is a named JSON file capturing visual preferences — palette, shape vocabulary, fonts, edge style. When a preset is active, it fully replaces the built-in color/shape/edge conventions in `xml-authoring.md` and `diagram-types.md`.
 
-Read this file when the user selects a style preset or when `~/.drawio-skill/styles/` exists. Existing diagrams retain their styling unless re-theming is requested.
-
 ## Locations and lookup order
 
 1. `~/.drawio-skill/styles/<name>.json` — optional user presets (the directory may not exist).
@@ -25,9 +23,7 @@ An explicit user-selected look takes precedence. Otherwise inspect user preset J
 
 ## Applying a preset
 
-These rules apply at generation time (existing `.drawio` files are not re-themed).
-
-The preset selected in SKILL.md Step 0 replaces the built-in palette, shape keywords, edge defaults, and font for this diagram; do not mix in values from the built-in color table.
+The selected preset replaces the built-in palette, shape keywords, edge defaults, and font for this diagram; do not mix in values from the built-in color table.
 
 **Color lookup.** For each role a shape plays (service / database / queue / gateway / error / external / security), resolve `preset.roles[role]` to a slot name, then `preset.palette[<slot>]` to the `(fillColor, strokeColor)` pair. If `roles[role]` is unset or the resolved slot is `null`, follow this fallback ladder:
 

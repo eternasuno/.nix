@@ -1,8 +1,6 @@
 # Modern Web Guidance
 
-Use when the project has a Node environment and the task implements a UI or platform capability that may have a newer native solution: dialogs, popovers, anchor positioning, view transitions, scroll-driven animation, forms and validation, dark mode, dates and timezones, HTML sanitization, container queries, or image and loading performance. Skip it for backend, infrastructure, tooling, or trivial copy changes.
-
-The `modern-web-guidance` CLI returns curated guides maintained by the Chrome team, so it can be newer than model knowledge.
+Read condition is in [web-platform.md](web-platform.md); skip for backend, infrastructure, tooling, or trivial copy changes. The `modern-web-guidance` CLI returns curated guides maintained by the Chrome team, so it can be newer than model knowledge.
 
 ## Workflow
 

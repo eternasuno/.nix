@@ -129,4 +129,4 @@ Usually leave to structural design or local implementation:
 ## Deferred Decisions
 ```
 
-Record confirmed decisions rather than reproducing the whole interview.
+Omit sections that do not apply. Record confirmed decisions rather than reproducing the whole interview.

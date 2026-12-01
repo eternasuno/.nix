@@ -52,7 +52,7 @@ Subagents execute; they do not plan. Each task starts fresh, so settle the appro
 - the intent in one or two sentences, so the subagent can judge details that do not match;
 - exact files and symbols, with current code excerpts marked `path:line` for implementation tasks;
 - ordered concrete steps, or narrow questions with search scope for research;
-- constraints and non-goals, including related-looking files that must not be touched and why; unless the task is about tests, treat existing tests, linter/typecheck configs, and verification scripts as read-only;
+- constraints and non-goals, including related-looking files that must not be touched and why; unless the task is about tests, treat existing tests, linter/typecheck configs, and verification scripts as read-only; forbid unrequested compatibility shims, fallbacks, or legacy-data adoption code, so the writer reports such a need instead of adding it;
 - for deletions, the evidence for each item (callers traced, spec rule checked), letting the writer skip items whose evidence does not hold;
 - acceptance checks with expected results, ordered from cheap static checks (build, typecheck, lint) to targeted unit tests to heavier integration/E2E checks, and the return format;
 - stop-and-report conditions: missing inputs, code not matching the excerpts, needing files outside scope, a key assumption proving false, verification still failing after one in-scope fix attempt, permission failures, user-owned changes conflicting, plus task-specific risks.

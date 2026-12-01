@@ -1,10 +1,6 @@
 # Diagram Type Presets
 
-When the user requests a specific diagram type, apply the matching preset below for shapes, styles, and layout conventions. These presets set **structural** style keywords (e.g. ERD's `shape=table;childLayout=tableLayout`); a user style preset (see `references/style-presets.md`) layers color/font/edge/extras on top.
-
-Read this file when:
-- The user names one of these diagram types (ERD, UML class, sequence, C4, architecture, ML/DL model, flowchart, SysML, BPMN, network topology, cross-functional/swimlane)
-- You're choosing shape vocabulary or layout direction for a new diagram
+Read only the section matching the requested diagram type. These presets set **structural** style keywords (e.g. ERD's `shape=table;childLayout=tableLayout`); an active style preset layers color/font/edge/extras on top.
 
 ## ERD (Entity-Relationship Diagram)
 

@@ -1,5 +1,4 @@
 {
-  "$schema": "../schema.json",
   "name": "handdrawn",
   "version": 1,
   "default": false,

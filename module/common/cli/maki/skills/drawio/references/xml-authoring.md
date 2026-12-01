@@ -1,7 +1,6 @@
 # Authoring .drawio XML
 
-Read this **before hand-writing any `.drawio` XML** (workflow step 2).
-
+Read before writing any `.drawio` XML. Do not write XML comments; the encoder rejects them.
 
 ### File skeleton
 
@@ -21,7 +20,7 @@ Read this **before hand-writing any `.drawio` XML** (workflow step 2).
 
 **Rules:**
 - `id="0"` and `id="1"` are required root cells — never omit them
-- User shapes start at `id="2"` and increment sequentially
+- Other cell IDs must be unique per page (sequential integers from `2` or short descriptive IDs)
 - All shapes have `parent="1"` (unless inside a container — then use container's id)
 - All text uses `html=1` in style for proper rendering
 - Escape special characters in attribute values: `&amp;`, `&lt;`, `&gt;`, `&quot;`
@@ -29,7 +28,7 @@ Read this **before hand-writing any `.drawio` XML** (workflow step 2).
 
 ### Shape types (vertex)
 
-Use `rounded=1` for services/modules, `ellipse;` for start/end, `rhombus;` for decisions, `shape=cylinder3;` for databases, and `swimlane;` for titled containers. For any other shape, including vendor icons (AWS/Azure/GCP/Cisco/Kubernetes), use only the styles in `references/shapes.md`; a guessed `shape=mxgraph.*` name renders as a blank box.
+Use `rounded=1` for services/modules, `ellipse;` for start/end, `rhombus;` for decisions, `shape=cylinder3;` for databases, and `swimlane;` for titled containers. For any other shape, including vendor icons (AWS/Azure/GCP/Cisco/Kubernetes), use only the styles in `shapes.md`; a guessed `shape=mxgraph.*` name renders as a blank box.
 
 ### Required properties
 
@@ -51,7 +50,7 @@ Use `rounded=1` for services/modules, `ellipse;` for start/end, `rhombus;` for d
 
 For architecture diagrams with nested elements, use draw.io's parent-child containment — do **not** just place shapes on top of larger shapes.
 
-Container styles (invisible group, titled swimlane, any shape with `container=1`) are listed in `references/shapes.md`.
+Container styles (invisible group, titled swimlane, any shape with `container=1`) are listed in `shapes.md`.
 
 - Add `pointerEvents=0;` to container styles that should not capture connections between children.
 - Children set `parent="containerId"` and use coordinates **relative to the container**.
@@ -70,7 +69,7 @@ Container styles (invisible group, titled swimlane, any shape with `container=1`
 
 ### Connector (edge)
 
-**CRITICAL:** Every edge `mxCell` must contain a `<mxGeometry relative="1" as="geometry" />` child element. Self-closing edge cells (`<mxCell ... edge="1" ... />`) are **invalid** and will not render. Always use the expanded form.
+Every edge `mxCell` needs a `<mxGeometry relative="1" as="geometry" />` child; self-closing edge cells do not render.
 
 ```xml
 <mxCell id="10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="2" target="3">
@@ -114,7 +113,7 @@ When multiple edges connect to the same shape, assign different entry/exit point
 
 ### Color palette (fillColor / strokeColor)
 
-*Default palette when no style preset overrides it (see `references/style-presets.md`).*
+*Default palette when no style preset overrides it (see `style-presets.md`).*
 
 | Color name | fillColor | strokeColor | Use for |
 |-----------|-----------|-------------|---------|

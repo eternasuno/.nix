@@ -1,5 +1,4 @@
 {
-  "$schema": "../schema.json",
   "name": "colorblind-safe",
   "version": 1,
   "default": false,

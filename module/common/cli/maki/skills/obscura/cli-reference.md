@@ -1,8 +1,6 @@
 # Obscura CLI reference
 
-Read installation preparation only when the executable is unavailable; read command examples only for the relevant operation. Verify syntax against the active version.
-
-If unavailable, use a task-local release binary:
+## Preparation (executable unavailable)
 
 1. Detect the operating system and architecture (`uname -s` and `uname -m`, or the Windows equivalents).
 2. Select a specific release tag and matching archive from trusted release metadata; record the tag and asset instead of using an unpinned latest-download URL. Prefer the normal rendering archive; select `-stealth` only when explicitly requested, and `-no-render` only when rendering is unnecessary.
@@ -12,13 +10,6 @@ If unavailable, use a task-local release binary:
 6. Install persistently only after explicit confirmation. Do not silently overwrite an existing executable or modify PATH/shell profiles; report every path changed.
 
 ## Command-line usage
-
-Inspect the installed version's authoritative options first:
-
-```bash
-obscura --help
-obscura <subcommand> --help
-```
 
 Common operations (verified against 0.2.2):
 
@@ -37,12 +28,10 @@ obscura mcp --http --port 3000
 - `scrape` takes URLs as arguments and renders each one (`--eval`, `--format`, `--concurrency`).
 - `serve` exposes a Chrome DevTools Protocol endpoint for Puppeteer or Playwright clients. It can control the browser and read page data.
 - `mcp` starts the MCP browser server over stdio; `--http` serves it over HTTP.
-- `serve` and `mcp --http` bind `127.0.0.1` by default. Do not pass a non-loopback `--host` unless the user explicitly authorizes authenticated remote access.
-- Loopback, RFC1918, and link-local targets are blocked by default. Use `--allow-private-network` only for user-requested local targets.
-- `--stealth` requires a stealth release archive and must not be used to bypass access controls, CAPTCHAs, account limits, or site authorization.
+- `serve` and `mcp --http` bind `127.0.0.1` by default (`--host` changes it).
+- Loopback, RFC1918, and link-local targets are blocked by default (`--allow-private-network` lifts this).
+- `--stealth` requires a stealth release archive.
 - `--wait N` adds a fixed delay in seconds, `--wait-until` selects the readiness event, and `--timeout N` bounds navigation.
-
-For any option not shown here, rely on the installed `--help` rather than assuming flags.
 
 ## CJK and other non-Latin text
 

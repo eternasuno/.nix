@@ -46,6 +46,7 @@ Applies to all code. Implement required behavior, not hypothetical flexibility.
 
 - Prefer language/platform built-ins, then suitable existing project dependencies, then a justified trusted new dependency, and custom infrastructure only when those cannot safely meet the requirement or cost more overall (maintenance, supply chain, runtime, deployment, not just source lines). Fewer source lines alone do not justify a new dependency.
 - For authorized installation or upgrades, choose the newest compatible release; a local edit does not authorize upgrades. Check version-matched documentation for unfamiliar or version-sensitive APIs.
+- Reference GitHub Actions by release tag (`actions/checkout@v7.0.1`), not by commit SHA with a version comment, unless the project requires SHA pinning.
 - In review, run the ecosystem's audit command read-only and prioritize critical/high advisories reachable from runtime or build paths; report lower-rated ones only when project-specific impact warrants it. Also report costly lag (end of life, security-fix cutoff, ecosystem incompatibility), deprecated APIs with announced removal, unmaintained dependencies on critical paths, duplicate dependencies for one job, and manifest/lockfile drift, with each migration's blast radius.
 
 ## Mandatory blank-line rules

@@ -13,6 +13,11 @@ description: Before page loading, extraction, screenshots, CDP automation, or br
 4. Verify the output (view screenshots when visual results matter) and report failures or incomplete navigation/extraction. The renderer has only Latin fonts, so CJK renders as tofu in visual output (text dumps are fine); read [CJK details](cli-reference.md#cjk-and-other-non-latin-text) when rendering CJK pages.
 5. Clean up task-owned temporary binaries and server/browser resources; preserve pre-existing ones and user work.
 
+## Limits
+
+- Obscura is not a production browser engine. Its layout, scrolling, `display:none`, ResizeObserver, or timing behavior is no evidence that a UI bug does or does not exist; reproduce those in the engine the user reported (Firefox, WebKit, or Chromium) via CDP or WebDriver BiDi, and ask before downloading or installing a browser for this.
+- Do not offer Obscura as the browser for a Playwright or Puppeteer suite. Verified on 0.2.2 via `connectOverCDP`: it ignores context `locale` (`navigator.language` stays English), sends `fetch` POSTs without `Origin`/`Referer` (Origin-based CSRF checks return 403), and never emits `filechooser`. Use a real headless Chromium such as chrome-headless-shell.
+
 ## Safety
 
 - Keep CDP (`serve`) and HTTP MCP listeners on loopback; remote exposure requires explicit authorization and authentication.

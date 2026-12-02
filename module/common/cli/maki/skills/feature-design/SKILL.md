@@ -17,6 +17,7 @@ Resolve decisions that affect user-visible behavior, major constraints, and acce
 - When a requested change reads two plausible ways that produce different output ("put the link at the end": end of the line or end of the page), ask with a concrete before/after for each reading before implementing; do not dispatch work on a stated assumption.
 - Before presenting a tradeoff argument, verify the facts it rests on (ordering keys, ID scheme, cursor format, existing endpoints) in the spec and code; a wrong premise invalidates the recommendation.
 - Compare options by the correctness and complexity of the whole resulting implementation, not by diff size or by whether an option avoids a migration.
+- Early designs settle the main behavior and data correctness first. Do not ask about or design for rare corner cases that leave stored data correct and the system running; state the accepted outcome in one line and move on. Unrecoverable infrastructure failures (the app's own database) fail fast for an operator to fix, not handled in design.
 - Before raising an edge case as a question, trace it through the mechanism already chosen. When that mechanism settles it (for example, a "due at or before now" check already sends what was missed during downtime), state the consequence in the design instead of offering it as a decision.
 
 ## Workflow

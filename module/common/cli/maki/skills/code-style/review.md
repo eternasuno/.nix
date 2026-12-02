@@ -21,7 +21,8 @@ A smell is a lead, not a finding. Before reporting:
 2. Trace callers, exports, registrations, dynamic loading, configuration, tests, side effects, and compatibility roles. An absent textual caller does not prove dead code; type annotations do not validate runtime input.
 3. Confirm the fix preserves required guarantees and established architecture. Prove redundancy across every relevant entry path, including external runtime input; compare test contracts and regression risks, not test counts.
 4. Support the claim with evidence proportional to its impact. Do not invent performance or size deltas; check installed versions and version-matched contracts for unfamiliar APIs.
-5. Propose the simplest readable concrete fix. Keep unsupported candidates as unverified leads. Report formatting violations as style, not behavioral defects, and do not report arbitrary default-formatting preferences.
+5. Grade severity by impact, not by how many interleavings you can construct. A rare corner case that cannot corrupt stored data or stop normal operation is at most a suggestion; do not propose new mechanisms (checks, retries, queues, extra state) for it, especially in early designs.
+6. Propose the simplest readable concrete fix. Keep unsupported candidates as unverified leads. Report formatting violations as style, not behavioral defects, and do not report arbitrary default-formatting preferences.
 
 ### Measurements
 

@@ -20,7 +20,7 @@ Apply to all code. Implement required behavior, not hypothetical flexibility.
 - Enforce authentication and authorization at trusted boundaries. Use safe APIs for queries, commands, paths, and output contexts; protect secrets and sensitive data in logs, configuration, and errors.
 - In SQL, bind every value as a parameter, including internal or numeric ones such as `LIMIT`; interpolate only constant fragments such as fixed clauses and column names, and inline a value only for a specific stated reason.
 - Prefer language/platform built-ins, then suitable existing dependencies, then justified trusted new dependencies, and custom infrastructure only when those alternatives cannot safely satisfy the requirement or cost more overall. Include maintenance, supply-chain, runtime, and deployment costs, not just source lines.
-- Check existing dependencies before adding one. For authorized installation or upgrades, choose the newest compatible release; a local edit does not authorize upgrades. Check version-matched documentation for unfamiliar or version-sensitive APIs.
+- Check existing dependencies before adding one. For authorized installation or upgrades, choose the newest compatible release; a local edit does not authorize upgrades. Check version-matched documentation for unfamiliar or version-sensitive APIs. Reference GitHub Actions by release tag (`actions/checkout@v7.0.1`), not by commit SHA with a version comment, unless the project requires SHA pinning.
 - Add comments only when permitted and when code cannot explain a constraint or decision; do not narrate visible behavior.
 
 ## Function composition

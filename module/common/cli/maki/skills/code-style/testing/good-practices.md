@@ -29,6 +29,7 @@ Apply when writing or modifying tests, their boundaries, or behavior-preserving 
 - Keep mutable fake state local to each test unless sharing is required by the scenario.
 - Isolate directories, environment variables, and process-wide state in concurrent tests. Use subprocesses when distinct process state is required, preserving cleanup and failure diagnostics.
 - Use real networks or databases only in explicit integration tests with controlled dependencies and resource cleanup.
+- Keep unit tests off the disk, network, sockets, and real time by injecting at the side-effect boundary the code already has: clock, dialer or transport, storage handle, or an in-memory database. Do not wrap a well-implemented library call (for example UUID generation or JSON encoding) just to make its output deterministic; leave it direct and do not assert generated values unless a test genuinely needs them.
 - Distinguish expected failures from defects and cancellation when their observable semantics differ.
 - Never mask flaky tests with sleeps, retries, or skips. Fix the root cause (race, shared state, uncontrolled clock or external dependency); if the root cause cannot be resolved within scope and removal is authorized, delete the test and record the reason and unverified risk.
 

@@ -12,7 +12,6 @@ in {
   in {
     home.packages = [
       (inputs.maki.packages.${pkgs.stdenv.hostPlatform.system}.default)
-      pkgs.obscura
     ];
 
     xdg.configFile = {

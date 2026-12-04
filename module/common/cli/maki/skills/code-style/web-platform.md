@@ -28,7 +28,11 @@ When the project has Node and the task builds a UI or platform capability that m
 ## Styling and compatibility
 
 - Reuse existing tokens, themes, and cascade structure. Keep overrides local; no global reset, theme system, or component-wide override for a local change. Inspect the cascade before escalating specificity or using `!important`.
-- Use rem for necessary custom fixed dimensions, px only for thin borders or pixel-bound interfaces, following project conventions; prefer intrinsic, relative, or viewport sizing. Do not hardcode the root font size when converting runtime px measurements.
+- Size units: prefer intrinsic, relative, or viewport sizing; when a fixed size is needed, choose the unit by what it should scale with, so a root font-size change (user zoom, a touch-device root scale) moves every size together. Project conventions decide where they differ.
+  - Default to `rem` for text, spacing, control and row heights, and icons, including `<img>` icons and sizes set in inline styles (`${px / 16}rem`). A `px` size mixed into a `rem` layout drifts out of alignment when the root changes.
+  - Use `em` inside a container whose font size users or content choose (reader body headings, code, tables, captions) so inner elements follow that size; the container's own size stays `rem`.
+  - Keep `px` only for hairline borders, small decorative offsets (underline offset, animation translate, blur), and pixel-bound interfaces (canvas, sizes computed by a virtualizer in JS).
+  - When JavaScript needs a `rem` size in px (virtualizer estimates, measurements), multiply by the computed root font size; never hardcode 16.
 - Prefer CSS layout over observers, spacer elements, or JavaScript sizing. Add breakpoints only when behavior must change at a width.
 - Keep surrounding controls stable across transient async states (loading, progress, completion): replace content inside an existing status area or reserved space instead of inserting blocks that shift actions, and keep control dimensions stable across changing labels — without rigid heights that clip errors, translations, or zoomed text.
 - Recover focus across responsive panels from actual visibility and current focus, not JavaScript breakpoints duplicating CSS; only recover lost or hidden focus. Focus is lost when the focused control is removed or hidden, not when the user deliberately blurs it; a still-connected control is not eligible for recovery.

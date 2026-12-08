@@ -16,6 +16,7 @@ Design each state the affected surface can actually reach: default, hover, focus
 - Loading: skeletons that match the final layout for content; spinners only for short actions. Avoid flicker on fast responses (short show delay, minimum visible time). Buttons keep their label while loading.
 - Empty: explain what belongs here; offer the action that fills it when the viewer can take one.
 - Error: say what happened and how to recover, next to where it happened; keep the user's input.
+- Results: show an action's outcome next to its trigger, and bound tall regions (fixed-height editors, scrolling logs) so it lands in view. Fix placement with layout before adding auto-scroll or focus moves, which fight the user's own position.
 - Feedback appearing or labels changing during async states must not move or resize surrounding actions, nor clip errors, translations, or zoomed text.
 - Optimistic updates when success is likely. On rejection, reconcile with the authoritative state, mark what was not saved, and keep the input so the user can retry. Offer undo for successful reversible actions.
 - No dead ends: every screen offers a next step or recovery path.

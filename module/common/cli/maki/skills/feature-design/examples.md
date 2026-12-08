@@ -1,29 +1,46 @@
 # Examples
 
-## Good Frontier Round
+## Good Round
 
 ```text
-❓ Q1 — Persistence lifetime
+❓ Persistence lifetime
 
 The feature needs state to survive process restarts. The project already uses SQLite for local durable state, and no cross-machine sharing is required.
 
-➡️ Recommendation: store the state in the existing SQLite database rather than introducing another persistence system.
+Storage is settled: the existing SQLite database.
 
-Should this state persist indefinitely, or be automatically removed after some lifecycle event?
+Should this state persist indefinitely, or be removed automatically after some lifecycle event?
 
----
+➡️ Recommendation: remove it when its job finishes; nothing reads finished-job state today.
 
-❓ Q2 — Duplicate requests
-
-The same operation can be triggered more than once before the first attempt finishes.
-
-Options:
-- reject a duplicate while one is active
-- coalesce duplicates into the active operation
-- allow concurrent duplicate operations
+Next: handling duplicate requests.
 ```
 
-These questions can be asked together because neither depends on the other's answer.
+One topic, one question, an evidence-based recommendation, and a pointer to the next topic. Duplicate handling is independent, but it is a different topic, so it waits for the next round.
+
+## Good Related Group
+
+```text
+❓ Retry limits (retries are already agreed to be configurable)
+
+1. Default number of attempts? (Recommendation: 3, matching the existing webhook sender)
+2. Maximum a user may configure? (Recommendation: 10)
+```
+
+Both questions are aspects of one decision and each can be answered without the other, so they may share a round. Keep such groups to three questions at most. A question that only matters for one answer of another ("delete automatically?" then "after how long?") waits for the next round.
+
+## Bad Round: Too Many Topics
+
+Do not ask this in one round:
+
+```text
+Q1: Should state persist indefinitely?
+Q2: How should duplicate requests be handled?
+Q3: Who may delete a job?
+Q4: Should failures notify by email?
+```
+
+Each touches a different topic; the user has to hold four decisions at once. Ask them in separate rounds, starting with the one with the most impact.
 
 ## Bad Question Ordering
 

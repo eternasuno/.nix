@@ -1,6 +1,6 @@
 ---
 name: task-model-routing
-description: Load this skill before every `task` tool call, and before starting any complex, multi-file, multi-step, or exploratory task, because such work should usually be delegated to subagents rather than done in the main agent. The exact `model`, `thinking`, and `subagent_type` values for each subagent role are listed only here, so do not set `model_tier` or pick a model yourself.
+description: Load this skill before every `task` tool call, and before the first file edit of any change that will touch more than one file or take several steps (including when continuing a plan already discussed or just approved), and before exploratory work, because such work is delegated to subagents rather than done in the main agent. The exact `model`, `thinking`, and `subagent_type` values for each subagent role are listed only here, so do not set `model_tier` or pick a model yourself.
 ---
 
 # Task model routing

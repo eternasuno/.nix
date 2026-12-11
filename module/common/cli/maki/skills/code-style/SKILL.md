@@ -32,6 +32,7 @@ Read every matching file; they are additive (a Solid form needs general, web-pla
 
 - [general.md](general.md): all code tasks.
 - [architecture.md](architecture.md): changing or evaluating a responsibility, contract (including dependency direction), representation, or lifecycle/ownership boundary.
+- [simplification.md](simplification.md): requests to simplify or clean up existing code (remove dead code, tests, or defensive checks; deduplicate).
 - [testing.md](testing.md): changing observable behavior, tests, coverage, fakes, or behavior-preserving refactors and migrations.
 - [go.md](go.md): Go source, tests, modules, or tooling.
 - [typescript.md](typescript.md): TS/TSX or JavaScript governed by TypeScript tooling.

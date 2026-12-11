@@ -5,6 +5,7 @@ Applies when changing or evaluating a responsibility, contract (including depend
 ## Design from execution paths
 
 - Trace actual execution and data flow (business decisions, external mechanisms, normal, failure, and cleanup paths) before choosing structure. Local edits may need no structural change; otherwise compare meaningful alternatives and choose the smallest design expressing real boundaries.
+- Before choosing a core design or algorithm, compare it with the project's reference implementation (e.g. `_ref/`) when present, or with established open-source approaches. Depart from them only with a stated advantage, and measure before and after when the change is motivated by performance.
 - When a new requirement conflicts with the current structure, consider the design you would choose knowing it from the start. If it differs materially, migrate in verifiable pieces instead of bolting the requirement on.
 - Validate affected contracts, dependency direction, public surface, and resource lifetime against concrete paths. Preserve transactions, compensation, recovery, side-effect ordering, and performance constraints.
 

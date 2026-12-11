@@ -25,7 +25,7 @@ Identify what the request asks for first; that decides edit authority. Only buil
 ## Workflow
 
 1. **Plan** only the decisions the change needs. For a new page or visual direction: 4–6 named colors with hex values and roles, typefaces with a type scale, a spacing scale, a one-paragraph layout concept (ASCII wireframe when layout is the question), and one sentence on what makes the design specific to its subject. For a flow, settle interaction and states before visual tokens. Inside an existing system, plan only the delta.
-2. **Challenge** a new page or visual direction against [Generic defaults](anti-patterns.md). Revise any part not justified by the brief, the existing system, or the content, and say what changed and why.
+2. **Challenge** a new page or visual direction against [Generic defaults](anti-patterns.md). Revise any part not justified by the brief, the existing system, or the content, and say what changed and why. To test a choice, sketch the plan you would give a similar brief for a different subject; any part that comes out the same is a default, not a decision.
 3. **Build.** Use real or realistic content, not lorem ipsum. Design every state the surface can reach (see [Interaction and UX](interaction-ux.md)). Spend boldness in one place; keep everything around it quiet.
 4. **Critique.** Render and screenshot when the environment allows; judge the picture, not the code. Run [Design review](review.md) at the affected scope and fix P0/P1 findings. Remove decoration only when you can name what it fails to serve.
 

@@ -6,7 +6,7 @@ The conditions below do not trigger `self-improving` by themselves; the main ski
 
 Require an explicit user request, repeated independent evidence of a reusable lesson (such as recurring review findings, reverts, or escaped bugs across separate changes), or direct evidence that existing guidance causes or omits target behavior. A candidate code or review rule must have a concrete code or diff trigger and survive falsification against legitimate counterexamples. Prefer memory/project instructions for repository-specific facts and commands. Do not promote commit summaries or unsupported inferences into general rules.
 
-For self-initiated edits, present the target, observable evidence, smallest change, expected behavior, validation scenario, and risks; obtain approval before editing. Approval covers only that scope. Specific edits already authorized by the user do not need repeated approval.
+When this skill runs (before a commit or on explicit invocation), project and global skill edits that pass this gate are authorized (user decision, 2026-12-10): apply them and report the target, evidence, change and validation in the final summary. Lessons that do not pass stay as candidates. Edits outside a skill run, or to `AGENTS.md` and global instructions, still need approval: present the target, observable evidence, smallest change, expected behavior, validation scenario, and risks first.
 
 ## Apply and validate
 

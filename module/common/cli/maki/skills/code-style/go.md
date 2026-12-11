@@ -23,6 +23,7 @@ Applies to Go source, tests, modules, and tooling.
 
 These are security boundaries under the general limits rule; apply them where input is remote or untrusted.
 
+- `http.ServeMux` cleans and redirects noncanonical paths (`//`, `.`, `..`) before any pattern's handler runs, so authentication wrapped around a registered pattern never sees them. Dispatch an authenticated prefix to its auth middleware before the mux, and probe routing in tests without following redirects.
 - Set `http.Server` `ReadHeaderTimeout`/`ReadTimeout` and `http.Client`/`net.Dialer` timeouts, and cap network reads with `io.LimitReader` instead of bare `io.ReadAll`.
 - Size whole-operation connection deadlines for full payload transfer plus remote processing; one short deadline over an SMTP `DATA` upload (with Base64 MIME expansion) and the final `250 OK` read fails large messages.
 - Before decoding remote images, call `image.DecodeConfig` to read dimensions without allocating pixels; skip images already within thresholds and reject those exceeding dimension or total-pixel caps (decompression bombs).

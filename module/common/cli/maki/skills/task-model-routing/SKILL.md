@@ -51,6 +51,7 @@ Subagents execute; they do not plan. Each task starts fresh, so settle the appro
 
 - the intent in one or two sentences, so the subagent can judge details that do not match;
 - exact files and symbols, with current code excerpts marked `path:line` for implementation tasks;
+- every decision the writer would otherwise make itself (edge cases, error handling, naming, which existing convention to follow), settled either as "same as `<existing example>`" or spelled out case by case; writers take contract wording literally, so loose absolutes (e.g. "exactly one argument") become checks stricter than the surrounding code;
 - ordered concrete steps, or narrow questions with search scope for research;
 - constraints and non-goals, including related-looking files that must not be touched and why; unless the task is about tests, treat existing tests, linter/typecheck configs, and verification scripts as read-only; forbid unrequested compatibility shims, fallbacks, or legacy-data adoption code, so the writer reports such a need instead of adding it; writers never touch the Git index or history (no `git add`, `git rm`, commit, stash, reset, or checkout) and delete files with plain `rm`;
 - for deletions, the evidence for each item (callers traced, spec rule checked), letting the writer skip items whose evidence does not hold;

@@ -32,7 +32,7 @@ Set the `task` tool's `model`, `thinking`, and `subagent_type` exactly as listed
   - Read-only: return objective facts, file/line evidence, constraints, and explicit unknowns; no solutions, architecture, or plans.
 
 - **Independent review**
-  - Model: `magpie-responses/codex/gpt-6.2-astra`
+  - Model: `magpie-responses/codex/gpt-6.3-astra`
   - Thinking: `medium`
   - subagent_type: `research`
   - Audit a plan, implemented code changes, or a bounded design, contract, or security concern.

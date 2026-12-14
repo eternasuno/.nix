@@ -1,17 +1,17 @@
 # Diagram Type Presets
 
-Read only the section matching the requested diagram type. These presets set **structural** style keywords (e.g. ERD's `shape=table;childLayout=tableLayout`); an active style preset layers color/font/edge/extras on top.
+Use the sections selected in the workflow. Preserve structural styles and relationship semantics over preset defaults.
 
 ## ERD (Entity-Relationship Diagram)
 
-**From SQL DDL:** hand-build per-table nodes (PK/FK-marked column lists) + crow's-foot FK edges with the styles below. Use `shape=table;startSize=30;container=1;childLayout=tableLayout;` for tables.
+From SQL DDL, build one `shape=table;startSize=30;container=1;childLayout=tableLayout;` node per table and mark PK/FK columns. For child → parent, use zero-to-many children (zero-to-one if unique) and one parent (zero-to-one if nullable). Swap ends for reverse edges.
 
 | Element | Style | Notes |
 |---------|-------|-------|
 | Table | `shape=table;startSize=30;container=1;collapsible=1;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;strokeColor=#6c8ebf;fillColor=#dae8fc;` | Each table is a container |
 | Row (column) | `shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;` | Child of table, `parent=tableId` |
 | PK column | Bold text: `fontStyle=1` on the row | Mark with `PK` prefix or key icon |
-| FK relationship | Dashed edge: `dashed=1;endArrow=ERmandOne;startArrow=ERmandOne;` | Use ER notation arrows |
+| FK relationship | `startArrow=ERzeroToMany;endArrow=ERmandOne;` | Child → parent, non-null, non-unique FK |
 | Layout | TB, tables spaced 300px apart | Group related tables vertically |
 
 ## UML Class Diagram
@@ -34,14 +34,14 @@ Read only the section matching the requested diagram type. These presets set **s
 |---------|-------|-------|
 | Actor/Object | `shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;` | Lifeline with dashed vertical line |
 | Sync message | `html=1;verticalAlign=bottom;endArrow=block;` | Solid line, filled arrowhead |
-| Async message | `html=1;verticalAlign=bottom;endArrow=open;dashed=1;` | Dashed line, open arrowhead |
-| Return message | `html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeColor=#999999;` | Grey dashed |
+| Async message | `html=1;verticalAlign=bottom;endArrow=open;dashed=0;` | Solid, open arrow |
+| Return message | `html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeColor=#999999;` | Dashed, open arrow |
 | Activation box | `html=1;points=[];perimeter=orthogonalPerimeter;` ~10px wide, `parent` = lifeline | Narrow rectangle on the lifeline |
 | Layout | LR, lifelines spaced 200px apart | Time flows top to bottom |
 
 ## C4 Model (System Context / Container / Component)
 
-**Hand-build the levels** as separate `<diagram>` pages (one per level: System Context / Container / Component), with drill-down links from parent elements to child pages. The styles below are the canonical C4 look:
+Put each level (System Context / Container / Component) on its own `<diagram>` page with its own ID, e.g. `<diagram id="containers" name="Containers">`.
 
 | Element | Style | Notes |
 |---------|-------|-------|
@@ -53,8 +53,8 @@ Read only the section matching the requested diagram type. These presets set **s
 | Database | `shape=cylinder3;size=15;boundedLbl=1;` + Container colors | Cylinder |
 | Relationship | `endArrow=blockThin;endFill=1;html=1;fontSize=11;fontColor=#404040;strokeColor=#828282;labelBackgroundColor=#ffffff;` | Grey thin arrow, label = protocol/action |
 | Label format | `Name` ⏎ `[Type: Tech]` ⏎ `description` | The standard three-line C4 label |
-| Drill-down | wrap the element in `<UserObject link="data:page/id,<pageId>">` | Click jumps to the child page in draw.io / viewer |
-| Layout | TB, one `<diagram>` page per level | Drill-down links jump between pages in the editor |
+| Drill-down | Wrap the parent element in `<UserObject link="data:page/id,containers">` | Targets the Containers page by ID |
+| Layout | TB | Drill-down links jump between pages in the editor |
 
 ## Architecture Diagram
 
@@ -70,7 +70,7 @@ Read only the section matching the requested diagram type. These presets set **s
 
 ## ML / Deep Learning Model Diagram
 
-For neural network architecture diagrams — ideal for papers targeting NeurIPS, ICML, ICLR.
+For neural network architecture diagrams.
 
 | Element | Style | Notes |
 |---------|-------|-------|
@@ -85,11 +85,11 @@ For neural network architecture diagrams — ideal for papers targeting NeurIPS,
 | Tensor shape label | Add shape annotation as secondary label: `value="Conv2D&#xa;(B, 64, 32, 32)"` | Use `&#xa;` for multi-line |
 | Layout | TB (data flows top→bottom), layers 150px apart | Group encoder/decoder as swimlanes |
 
-**Tensor shape convention:** annotate each layer with input/output tensor dimensions in `(B, C, H, W)` or `(B, T, D)` format. Place dimensions as the second line of the label using `&#xa;`.
+**Tensor shape convention:** annotate each layer with input/output tensor dimensions in `(B, C, H, W)` or `(B, T, D)` format.
 
 ## SysML (Block Definition / Internal Block / Requirement / Parametric)
 
-draw.io ships a native SysML 1.x shape library (`mxgraph.sysml.*`, ~60 shapes) — use the `shape=mxgraph.sysml.*` names listed below for the common elements; for any element not listed, prefer a generic UML shape from `shapes.md` over a guessed stencil name. Stereotype labels use guillemets as the first label line: `&#171;block&#187;` (HTML entities for « »). SysML behavioral diagrams (activity, state machine, use case, sequence) reuse the UML presets above.
+Use the SysML stencils below. Start labels with a stereotype such as `&#171;block&#187;`. Use rounded boxes for actions and states, rhombuses for decisions and ellipses for use cases. For sequence interactions read Sequence Diagram.
 
 ### Block Definition Diagram (bdd)
 
@@ -178,14 +178,12 @@ Shared prefix (every node below): `fontColor=#0066CC;verticalAlign=top;verticalL
 
 ## Cross-Functional Flowchart (Swimlane)
 
-A flowchart split by **who does what** — one lane per role/department. Node vocabulary reuses the Flowchart preset below; only the container skeleton differs.
-
 | Element | Style | Notes |
 |---------|-------|-------|
 | Pool (process) | `swimlane;html=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;collapsible=0;` | Outer container, label = process name |
 | Lane (role) | `swimlane;html=1;startSize=30;horizontal=0;collapsible=0;fillColor=none;` | Child of pool, one per role/team/system |
 | Steps | Flowchart preset styles (Start/End, Process, Decision, I/O) | Each step's `parent` = its lane id; coordinates relative to the lane |
-| Handoff edge | `edgeStyle=orthogonalEdgeStyle;html=1;rounded=1;` | Edges crossing lanes are the handoffs — the diagram's point |
+| Handoff edge | `edgeStyle=orthogonalEdgeStyle;html=1;rounded=1;` | Edges crossing lanes are the handoffs |
 | Layout | LR flow inside horizontal lanes; time flows left → right | Keep each step inside its actor's lane; ≥160px horizontal spacing |
 
 ## Flowchart (enhanced)

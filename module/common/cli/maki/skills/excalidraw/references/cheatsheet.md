@@ -3,7 +3,6 @@
 ## Defaults
 
 - Canvas base URL: `EXPRESS_SERVER_URL` (default `http://127.0.0.1:3000`); CLI also accepts `--url <canvasUrl>`
-- Canvas health: `GET /health` or `npx -y mcp-excalidraw-server status`
 - Auto-start: any canvas-touching CLI command starts the server if it's down (opt out with `EXCALIDRAW_NO_AUTOSTART=1`)
 - `stop` terminates the canvas server; use it only when this task started it.
 
@@ -30,6 +29,8 @@ JSON results on stdout — except `describe` (plain text) and raw-content output
 | `query` | `--type rectangle` `--bbox x0,y0,x1,y1` `--filter locked=true` (typed; nested keys like `label.text=API` work) `--filter-json '{...}'` |
 | `update <id> --set '{...}'` | Update one element |
 | `delete <id> [...]` | Delete elements |
+
+`apply.update` accepts direct fields (`{"id":"a","x":120}`) or `set` (`{"id":"a","set":{"x":120}}`). Never mix forms in one entry.
 
 ### Scene
 
@@ -60,11 +61,11 @@ JSON results on stdout — except `describe` (plain text) and raw-content output
 |---------|-------------|
 | `help [command]`, `--version` | Usage and version |
 
-## MCP Tools (26 total)
+## MCP Tools
 
 ### Element CRUD
 
-| Tool | Description | Required params |
+| Tool | Description | Parameters |
 |------|-------------|-----------------|
 | `create_element` | Create shape/text/arrow/line | `type`, `x`, `y` |
 | `get_element` | Get single element by ID | `id` |
@@ -76,7 +77,7 @@ JSON results on stdout — except `describe` (plain text) and raw-content output
 
 ### Layout & Organization
 
-| Tool | Description | Required params |
+| Tool | Description | Parameters |
 |------|-------------|-----------------|
 | `align_elements` | Align to left/center/right/top/middle/bottom | `elementIds[]`, `alignment` |
 | `distribute_elements` | Even spacing horizontal/vertical | `elementIds[]`, `direction` |
@@ -87,7 +88,7 @@ JSON results on stdout — except `describe` (plain text) and raw-content output
 
 ### Scene Awareness (Iterative Refinement)
 
-| Tool | Description | Required params |
+| Tool | Description | Parameters |
 |------|-------------|-----------------|
 | `describe_scene` | AI-readable scene description (types, positions, labels, connections, bounding box) | (none) |
 | `get_canvas_screenshot` | Returns PNG image of canvas for visual verification | (optional) `background` |
@@ -95,7 +96,7 @@ JSON results on stdout — except `describe` (plain text) and raw-content output
 
 ### File I/O & Export
 
-| Tool | Description | Required params |
+| Tool | Description | Parameters |
 |------|-------------|-----------------|
 | `export_scene` | Export to .excalidraw JSON | (optional) `filePath` |
 | `import_scene` | Import from .excalidraw JSON | `mode` ("replace"\|"merge"), `filePath` or `data` |
@@ -104,7 +105,7 @@ JSON results on stdout — except `describe` (plain text) and raw-content output
 
 ### State Management
 
-| Tool | Description | Required params |
+| Tool | Description | Parameters |
 |------|-------------|-----------------|
 | `clear_canvas` | Remove all elements | (none) |
 | `snapshot_scene` | Save named snapshot | `name` |
@@ -112,26 +113,25 @@ JSON results on stdout — except `describe` (plain text) and raw-content output
 
 ### Viewport & Camera
 
-| Tool | Description | Required params |
+| Tool | Description | Parameters |
 |------|-------------|-----------------|
 | `set_viewport` | Control camera: zoom-to-fit, center on element, manual zoom/scroll (needs browser) | (optional) `scrollToContent`, `scrollToElementId`, `zoom`, `offsetX`, `offsetY` |
 
 ### Design Guide
 
-| Tool | Description | Required params |
+| Tool | Description | Parameters |
 |------|-------------|-----------------|
 | `read_diagram_guide` | Get design best practices (colors, sizing, layout, anti-patterns) | (none) |
 
 ### Conversion
 
-| Tool | Description | Required params |
+| Tool | Description | Parameters |
 |------|-------------|-----------------|
 | `create_from_mermaid` | Mermaid diagram to Excalidraw | `mermaidDiagram` |
 
-Notes:
-- **CLI + MCP**: `text` on shapes auto-converts to `label.text`.
-- **CLI `apply.update`**: Update entries can use either direct fields (`{"id":"a","x":120}`) or a `set` object (`{"id":"a","set":{"x":120}}`). Do not mix both forms in one update entry.
-- **Raw REST**: Use `"label": {"text": "..."}` for shape labels. Use `"start": {"id": "..."}` / `"end": {"id": "..."}` for arrow binding. (Different format!)
+## Element fields
+
+- **CLI + MCP**: `text` on shapes auto-converts to `label.text`. Bind arrows with `startElementId` and `endElementId`.
 - `fontFamily` must be a string (e.g. `"1"`, `"helvetica"`) or omitted — do NOT pass a number.
 - `points` accepts both `[[x,y]]` tuples and `[{x,y}]` objects.
 - **Curved arrows**: Use `"roundness": {"type": 2}` with 3+ points for smooth curves. Use `"elbowed": true` for right-angle routing.
@@ -153,19 +153,19 @@ Notes:
 | `POST` | `/api/elements/sync` | Overwrite import (clear + write) |
 | `POST` | `/api/elements/from-mermaid` | Mermaid conversion via frontend |
 
+Use `"label": {"text": "..."}` for shape labels and `"start": {"id": "..."}` / `"end": {"id": "..."}` for arrow binding.
+
 ### Export
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
 | `POST` | `/api/export/image` | Request image export (needs frontend) |
-| `POST` | `/api/export/image/result` | Frontend posts export result back |
 
 ### Viewport
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
 | `POST` | `/api/viewport` | Set viewport/camera (needs frontend) |
-| `POST` | `/api/viewport/result` | Frontend posts viewport result back |
 
 ### Snapshots
 

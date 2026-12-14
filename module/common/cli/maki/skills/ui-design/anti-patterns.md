@@ -1,6 +1,6 @@
 # Generic Defaults
 
-These recur in generated interfaces regardless of subject. Each is legitimate when the brief, the existing system, or the content calls for it; it is a problem when it appears because it is the default. Where the brief leaves an axis free, do not spend that freedom here.
+These patterns are legitimate when justified by the brief, system, or content. Revise unexplained defaults.
 
 ## Visual directions that read as templated
 
@@ -27,12 +27,9 @@ These recur in generated interfaces regardless of subject. Each is legitimate wh
 - Monospace for small data labels by reflex.
 - Marketing filler ("Unlock", "Seamless", "Supercharge", "Elevate"); emoji as icons or bullets.
 
-## Quality failures (always fix)
+## Subject test
 
-- Text or control boundaries below the contrast floor, often muted gray on tinted backgrounds or placeholder-gray body text.
-- Cramped padding, uneven spacing between equivalent elements, skipped heading levels.
-- Misaligned icons and text, mixed icon families or stroke widths.
-- Layout shift when content loads or labels change.
+Apply the subject test only to choices with room for subject expression and no stated reason. Exempt platform conventions, the existing design system, and usability norms. Sketch a similar brief for a different subject. Reconsider choices that stay the same.
 
 ## How to escape a default
 

@@ -2,7 +2,7 @@
 
 ## Verified Maki behavior
 
-These facts were checked against the plugin sources embedded in the installed Maki binary. Recheck the active version before relying on them for a different deployment.
+Checked against plugin sources embedded in the installed Maki 0.7.4 binary. Recheck other deployments against their active build.
 
 - Discovery scans immediate subdirectories containing `SKILL.md` in configured/global/project skill locations. Later entries with the same name replace earlier ones.
 - YAML frontmatter (opening `---` on the first line, closing `---` required) supplies `name` and `description`; the name defaults to the directory name, and description to an empty string. A skill with an empty body is skipped. Keep names aligned with directory names and descriptions concise, with capability and distinct trigger conditions.
@@ -22,7 +22,3 @@ Installed-build source functions:
 - `maki-agent/src/command.rs`: command-directory discovery.
 
 Identify the active binary/version and its build source rather than assuming a separate checkout or the repository lock is the installed revision. Inspect supported fields and loading paths before documenting invocation behavior. Unsupported metadata is not a safety boundary.
-
-## Packaging
-
-Keep the main description focused on when to use the skill. Keep supporting files inside its directory with explicit reading conditions. Avoid router skills and invocation-based splitting unless the actual runtime and a demonstrated independent need justify them; a plain conditional reference often suffices.

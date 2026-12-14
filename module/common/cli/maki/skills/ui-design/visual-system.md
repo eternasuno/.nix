@@ -1,9 +1,11 @@
 # Visual System
 
+Values are starting points when no existing system defines them. Accessibility floors always apply.
+
 ## Hierarchy
 
-- Decide what a viewer should see first, second, and third, and check in the rendered result that it reads in that order. Cues include size, weight, contrast, position, and space; combining two gives a clear step, one a subtle step.
-- Visual structure is information. Borders, dividers, numbering, labels, and cards must encode something about the content. Use numbered markers only for real sequences; use a card only when the content is a separable, actionable unit.
+- Set the reading order with size, weight, contrast, position, and space. Verify it in the render.
+- Borders, dividers, numbering, labels, and cards must convey structure. Number only sequences. Use cards for content that forms a meaningful standalone group, actionable or informational.
 - De-emphasize secondary content with lower contrast or smaller size rather than adding emphasis to everything.
 
 ## Typography
@@ -20,13 +22,13 @@
 - Build roles, not swatches: background, surface(s), text (primary/secondary/disabled), border, primary accent, and semantic success/warning/danger/info. Components reference roles (semantic tokens), not raw hex.
 - Mostly neutrals with a restrained accent; let the accent mark interactivity and the one thing that matters. Tinting neutrals slightly toward the brand hue is an option for warmth or coherence.
 - On colored backgrounds, check rendered contrast of text and borders; tinting them toward that hue often looks more coherent than neutral gray.
-- Dark mode is a separate palette checked on its own. Common options: lighter surfaces for higher elevation, desaturated accents, softened extremes. Re-check every contrast pair.
+- Dark mode is a separate palette checked on its own. Common options: lighter surfaces for higher elevation, desaturated accents, softened extremes.
 - Hover, active, focus, and selected states stay distinguishable from rest (contrast change, outline, or fill). Disabled states reduce emphasis but keep text legible.
 - Charts: color-blind-safe palettes, direct labels or legends, and a non-color cue for critical series.
 
 ## Space and layout
 
-- Use a spacing scale (4/8 base) and apply it by relationship: items inside a group are closer than groups are to each other (proximity carries grouping).
+- Use a spacing scale (4/8 base) and apply it by relationship: items inside a group are closer than groups are to each other.
 - Every element aligns with something intentional: grid, baseline, edge, or optical center. Correct optically (±1px, icon nudges) when geometry looks wrong.
 - Choose alignment deliberately: start-aligned (logical start, so RTL works) for reading and scanning; centered only for short, symmetric content.
 - Give content a maximum width; increase gutters on wide screens rather than stretching text.

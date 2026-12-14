@@ -4,15 +4,13 @@ The conditions below do not trigger `self-improving` by themselves; the main ski
 
 ## Proposal gate
 
-Require an explicit user request, repeated independent evidence of a reusable lesson (such as recurring review findings, reverts, or escaped bugs across separate changes), or direct evidence that existing guidance causes or omits target behavior. A candidate code or review rule must have a concrete code or diff trigger and survive falsification against legitimate counterexamples. Prefer memory/project instructions for repository-specific facts and commands. Do not promote commit summaries or unsupported inferences into general rules.
+Require an explicit user request for that specific guidance change, repeated independent evidence of a reusable lesson, direct evidence that guidance causes or omits target behavior, or a verified change to a project fact stated in the skill. Test proposed code or review rules against legitimate counterexamples and require a concrete code or diff trigger. Prefer memory or project instructions for local facts and commands. Exclude commit summaries and unsupported inferences.
 
-When this skill runs (before a commit or on explicit invocation), project and global skill edits that pass this gate are authorized (user decision, 2026-12-10): apply them and report the target, evidence, change and validation in the final summary. Lessons that do not pass stay as candidates. Edits outside a skill run, or to `AGENTS.md` and global instructions, still need approval: present the target, observable evidence, smallest change, expected behavior, validation scenario, and risks first.
+During `self-improving`, apply qualifying project and global skill edits (user decision, 2026-12-10). This authorization excludes global instructions (instruction files outside skill directories, including `AGENTS.md`). When seeking approval, present the target, evidence, smallest change, expected behavior, validation scenario and risks. Outside this workflow, follow the authorization already granted for the task. Ask only for edits beyond it.
 
 ## Apply and validate
 
-1. Locate the maintained instruction source. If the active copy is generated or deployed from elsewhere, trace it back and edit the source rather than the generated copy.
-2. Read current instructions and only relevant references. Preserve unrelated user work and stay within authorization.
-3. Identify a scenario exposing the failure. Establish a baseline/fresh-context comparison when useful, not for every edit mechanically.
-4. Apply focused changes without cross-skill prerequisites or shared rule layers merely to remove small repetition. Consolidate overlapping rules and prune stale or tool-enforced rules in the touched file so instructions do not only grow. Preserve safety, compatibility, resources, and user work.
-5. Check links, contradictions, matching/non-matching triggers, and the failure scenario. Distinguish static checks from observed model behavior; do not claim experiments that were not run.
-6. Report changed paths, actual validation, and uncertainty. Revise within approved scope or ask before material expansion. Update any memory candidate to confirmed, rejected, or superseded as evidence supports.
+1. Trace generated or deployed copies to their maintained sources and edit those.
+2. When editing skill text, use `writing-for-agents` for editing and validation.
+3. For a failure, reproduce the original scenario and check the revised guidance against it.
+4. Report the target, evidence, change and validation.

@@ -1,6 +1,6 @@
 # Effect
 
-Applies when code or tests use the `effect` package. These rules follow Effect 4 (`Context.Service`, `Schema.TaggedError`, `Effect.catch`, `effect/http`); check the installed version and repository conventions first. When a symbol is unclear, read the installed Effect source and its `LLMS.md`/`ai-docs`, not unrelated external copies.
+Applies to code and tests using `effect`. Check installed versions and conventions. APIs here target Effect 4. For other versions, follow equivalent contracts without migrating or flagging version differences. Resolve unclear symbols from installed source and its `LLMS.md`/`ai-docs`.
 
 ## Writing Effects
 
@@ -45,15 +45,15 @@ Applies when code or tests use the `effect` package. These rules follow Effect 4
 ## Resources, concurrency, scheduling
 
 - Acquire resources with `Effect.acquireRelease` inside the owning Layer or scoped Effect; use `Effect.scoped` for request lifetimes.
-- Register callbacks with `Effect.callback` plus finalizer, or `Stream.callback`/`Stream.fromEventListener` with `acquireRelease`; handle registration failure and late callbacks where reachable.
+- Register stream callbacks with `Stream.callback`/`Stream.fromEventListener` with `acquireRelease`. For all callbacks, handle registration failure and late callbacks where reachable.
 - Run background work with `Layer.effectDiscard` and `Effect.forkScoped`; never fork detached fibers.
-- Express retries, repeats, and polling with `Schedule` (`Effect.retry`, `Effect.repeat`, `Stream.fromEffectSchedule`): capped exponential backoff, jitter, bounded attempts, `Schedule.while` for non-retryable errors. No sleep loops.
+- Use `Schedule` for retries and repeats. Retry only when required and replay-safe, with bounded attempts and capped exponential backoff with jitter; stop on non-retryable errors with `Schedule.while`. Schedule normal polling by lifecycle and stop condition. No sleep loops.
 - Use `Stream` constructors (`fromIterable`, `paginate`, `fromAsyncIterable`, `NodeStream.fromReadable`) for sequences, `PubSub` for in-process fan-out, and `RequestResolver` with `Effect.request` to batch and deduplicate lookups.
 
 ## HTTP, Promises, and runtimes
 
-- Use `HttpClient` from `effect/http` with `FetchHttpClient`, configured once in the owning Layer: `HttpClient.mapRequest` (`HttpClientRequest.prependUrl`, `acceptJson`), `HttpClient.filterStatusOk`, `HttpClient.retryTransient`; decode with `HttpClientResponse.schemaBodyJson`. No per-request base URLs, manual status checks, retry loops, or `JSON.parse`. Keep existing URL validation, credentials, redirect checks, timeouts, bounded reads, cancellation, and cleanup; add such policies only for a requirement.
-- Adapt Promise APIs with Effect's Promise adapters (the TypeScript no-Promise-chain rule applies before and after adaptation); keep sequencing, failures, and cleanup in Effect.
+- Use `HttpClient` from `effect/http` with `FetchHttpClient`, configured once in the owning Layer: `HttpClient.mapRequest` (`HttpClientRequest.prependUrl`, `acceptJson`), `HttpClient.filterStatusOk`; decode with `HttpClientResponse.schemaBodyJson`. No per-request base URLs, manual status checks, retry loops, or `JSON.parse`. Keep existing URL validation, credentials, redirect checks, timeouts, bounded reads, cancellation, and cleanup; add such policies only for a requirement.
+- Adapt Promise APIs with Effect's Promise adapters; keep sequencing, failures, and cleanup in Effect.
 - Run programs only at the edge: `NodeRuntime.runMain`/`BunRuntime.runMain` for entry points, `Layer.launch` when the app is a Layer, one shared `ManagedRuntime` for non-Effect frameworks (with a shared `Layer.makeMemoMapUnsafe()` memo map if several exist), disposed on shutdown. No `Effect.runPromise`/`runSync` in application code.
 - Expose one execution form per boundary unless callers need both Promise and Effect APIs; never duplicate workflows to provide both.
 

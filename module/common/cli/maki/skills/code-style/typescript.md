@@ -12,7 +12,7 @@ Applies to TypeScript, TSX, and JavaScript governed by TypeScript tooling. Check
 - Use readonly data when callers must not mutate it; do not copy objects without an ownership or representation change.
 - Derive library types from its exports (`ReturnType`, `Parameters`, indexed access) instead of local structural copies.
 - Put global augmentations (`declare global`, namespace or interface merging) in a dedicated declaration file such as `_types.d.ts`, not in a feature module.
-- Write anonymous functions, callbacks, and object members as arrow functions; use `function` only when `this` binding is unavoidable, after preferring a library path that does not need `this`.
+- Use arrows for anonymous functions, callbacks and object members except generators (`Effect.gen`, Solid async generators), dynamic `this` that no library path avoids, or framework-required function syntax.
 - Write array types as `ReadonlyArray<T>`/`Array<T>`, not `readonly T[]`/`T[]`, preserving mutability. Keep tuple types such as `readonly [string, number]` (also inside `ReadonlyArray<…>`) and leave array literals unchanged.
 
 ## HTTP and async

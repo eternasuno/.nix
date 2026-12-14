@@ -5,18 +5,18 @@ description: Before writing or revising instructions agents consume, including s
 
 # Writing for Agents
 
-Write actionable instructions with clear triggers and checkable outcomes. Preserve the document's language and project conventions.
+Preserve the document's language and project conventions.
 
 ## Editing workflow
 
 1. Establish the task, authorized scope, and trigger conditions. Read current instructions and evidence of the behavior being changed.
-2. Separate responsibilities from neighboring skills or documents. Avoid mandatory cross-skill loading chains; a few necessary repeated rules are cheaper than a shared routing layer. Keep human-facing docs (README) free of agent-only instructions; put those in AGENTS.md or skills.
+2. Separate neighboring responsibilities. State skill triggers in descriptions. Avoid mandatory cross-skill chains. Prefer small repetitions to a shared routing layer. Put agent instructions in AGENTS.md or skills and keep them out of human-facing docs.
 3. Write the smallest useful workflow and checkable completion criteria. Keep core scope, safety rules, execution steps, and completion in the main file.
 4. Put low-frequency branches, long examples, theory, and command tables in internal references. Give each reference an explicit reading condition; multiple conditions may match, but do not default to loading everything.
 5. Remove duplicates, stale constraints, directly queryable environment facts, and prohibitions without a plausible failure mode or useful behavioral effect. Preserve compatibility, security, user work, and resource lifecycle boundaries.
-6. Validate representative matching and non-matching scenarios, including a risky or ambiguous branch. Check links and contradictions; report what was actually tested and what remains uncertain.
+6. Validate representative matching and nearby non-matching scenarios, including a risky or ambiguous branch. Check links and contradictions; report what was actually tested and what remains uncertain.
 
-Use precise steps for fragile or irreversible actions and principles for judgment-heavy work. Small useful repetition is acceptable; do not pursue a fixed word count or compression ratio.
+Use precise steps for fragile or irreversible actions and principles for judgment-heavy work. Do not pursue a fixed word count or compression ratio.
 
 ## Conditional references
 

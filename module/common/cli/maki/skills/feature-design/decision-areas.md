@@ -1,6 +1,6 @@
 # Decision Areas
 
-Checklist for expanding the decision tree. Expand only branches that materially affect the feature; do not ask every question.
+Expand only branches that materially affect the feature.
 
 ## Requirements
 
@@ -23,5 +23,3 @@ Default preference (bias, not an absolute rule): platform/standard library → e
 ## Delivery and Verification
 
 Determine as relevant: acceptance criteria (normal, boundary, and failure cases); migration, rollout, compatibility, and observability requirements; required categories of tests.
-
-Acceptance criteria describe observable behavior specifically enough to verify.

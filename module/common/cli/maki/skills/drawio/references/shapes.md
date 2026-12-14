@@ -1,28 +1,13 @@
 # Shape vocabulary
 
-Read this when a diagram needs a **specific shape** — a cloud-provider icon
-(AWS/Azure/GCP), a network/Cisco/Kubernetes symbol, a UML/BPMN/ER element, an
-electrical or P&ID part — or any time you'd otherwise *guess* a `style=` string.
+This list contains no vendor icon libraries. Never guess `mxgraph.*` names — unknown stencils render blank.
 
-## The one rule: never guess an `mxgraph.*` name
+For missing vendor icons or AI logos, label a generic shape with the product name (e.g. `cloud;`, `shape=cylinder3;` or a rounded box).
 
-draw.io's extended libraries (AWS, Cisco, Kubernetes, BPMN, SysML, P&ID, …)
-are addressed by stencil names like `shape=mxgraph.aws4.lambda`. A guessed
-name that doesn't exist **silently renders as a blank box** — the diagram
-looks fine in XML and broken in the editor.
-
-- Only hand-write styles from the **cheatsheet below** or the type tables in `diagram-types.md` (vetted).
-- For anything branded/vendor-specific that is not in the cheatsheet, use a
-  **generic cheatsheet shape** instead (database → `shape=cylinder3;`, cloud →
-  `cloud;`, actor → `shape=umlActor;`, …) — a correct generic shape beats a
-  guessed vendor icon that renders blank.
-- AI/LLM brand logos (OpenAI, Claude, …) are not in draw.io's bundled
-  libraries. Use generic shapes for them too (e.g. a rounded box with the
-  model name, a `cylinder3` for vector DBs).
 
 ## Cheatsheet — hand-writable styles
 
-These are stable enough to write by hand. Combine with `whiteSpace=wrap;html=1;`.
+Combine with `whiteSpace=wrap;html=1;`.
 
 ### Common shapes (`shape=` keyword)
 
@@ -72,18 +57,6 @@ These are stable enough to write by hand. Combine with `whiteSpace=wrap;html=1;`
 | Invisible group | `group;pointerEvents=0;` | No border, no own connections |
 | Titled swimlane | `swimlane;startSize=30;` | Visible title bar / has connections |
 | Any shape as container | append `container=1;pointerEvents=0;` | Box without own connections |
-
-### Edges
-
-| Need | add to style |
-|---|---|
-| Orthogonal routing | `edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;` |
-| Curved | `curved=1;` |
-| No arrowhead | `endArrow=none;` |
-| Open/thin arrow | `endArrow=open;` / `endArrow=classicThin;` |
-| Dashed | `dashed=1;` (pattern via `dashPattern=8 8;`) |
-| Flow animation | `flowAnimation=1;` |
-| Label background | `labelBackgroundColor=#ffffff;` |
 
 ### Useful property knobs
 

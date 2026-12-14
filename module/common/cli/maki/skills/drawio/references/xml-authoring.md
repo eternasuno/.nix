@@ -1,63 +1,17 @@
 # Authoring .drawio XML
 
-Read before writing any `.drawio` XML. Do not write XML comments; the encoder rejects them.
-
-### File skeleton
-
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<mxfile host="drawio" version="26.0.0">
-  <diagram name="Page-1">
-    <mxGraphModel>
-      <root>
-        <mxCell id="0" />
-        <mxCell id="1" parent="0" />
-      </root>
-    </mxGraphModel>
-  </diagram>
-</mxfile>
-```
-
-**Rules:**
-- `id="0"` and `id="1"` are required root cells — never omit them
-- Other cell IDs must be unique per page (sequential integers from `2` or short descriptive IDs)
-- All shapes have `parent="1"` (unless inside a container — then use container's id)
-- All text uses `html=1` in style for proper rendering
-- Escape special characters in attribute values: `&amp;`, `&lt;`, `&gt;`, `&quot;`
-- **Multi-line text in labels:** use `&#xa;` for line breaks inside `value` attributes (not literal `\n`). Example: `value="Line 1&#xa;Line 2"`
-
-### Shape types (vertex)
-
-Use `rounded=1` for services/modules, `ellipse;` for start/end, `rhombus;` for decisions, `shape=cylinder3;` for databases, and `swimlane;` for titled containers. For any other shape, including vendor icons (AWS/Azure/GCP/Cisco/Kubernetes), use only the styles in `shapes.md`; a guessed `shape=mxgraph.*` name renders as a blank box.
-
-### Required properties
-
-```xml
-<mxCell id="2" value="Label" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-  <mxGeometry x="100" y="100" width="160" height="60" as="geometry" />
-</mxCell>
-
-<mxCell id="3" value="DB" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;" vertex="1" parent="1">
-  <mxGeometry x="350" y="100" width="120" height="80" as="geometry" />
-</mxCell>
-
-<mxCell id="4" value="Check?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
-  <mxGeometry x="100" y="220" width="160" height="80" as="geometry" />
-</mxCell>
-```
+Use XML basics and the diagram-type section already read.
 
 ### Containers and groups
 
 For architecture diagrams with nested elements, use draw.io's parent-child containment — do **not** just place shapes on top of larger shapes.
 
-Container styles (invisible group, titled swimlane, any shape with `container=1`) are listed in `shapes.md`.
-
 - Add `pointerEvents=0;` to container styles that should not capture connections between children.
 - Children set `parent="containerId"` and use coordinates **relative to the container**.
 
 ```xml
-<mxCell id="svc1" value="User Service" style="swimlane;startSize=30;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-  <mxGeometry x="100" y="100" width="300" height="200" as="geometry"/>
+<mxCell id="svc1" value="User Service" style="swimlane;html=1;startSize=30;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+  <mxGeometry x="100" y="540" width="300" height="200" as="geometry"/>
 </mxCell>
 <mxCell id="api1" value="REST API" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="svc1">
   <mxGeometry x="20" y="40" width="120" height="60" as="geometry"/>
@@ -67,23 +21,23 @@ Container styles (invisible group, titled swimlane, any shape with `container=1`
 </mxCell>
 ```
 
-### Connector (edge)
+### Connector routing
 
-Every edge `mxCell` needs a `<mxGeometry relative="1" as="geometry" />` child; self-closing edge cells do not render.
+Extend the XML basics example with decision `4` and edges `11` and `12`. Pin edge `10` with `exitX=1;exitY=0.5;entryX=0;entryY=0.5;`.
 
 ```xml
-<mxCell id="10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="2" target="3">
-  <mxGeometry relative="1" as="geometry" />
+<mxCell id="4" value="Check?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+  <mxGeometry x="100" y="310" width="160" height="80" as="geometry" />
 </mxCell>
 
 <mxCell id="11" value="HTTP/REST" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="2" target="4">
   <mxGeometry relative="1" as="geometry" />
 </mxCell>
 
-<mxCell id="12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="3" target="5">
+<mxCell id="12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" edge="1" parent="1" source="3" target="4">
   <mxGeometry relative="1" as="geometry">
     <Array as="points">
-      <mxPoint x="500" y="50" />
+      <mxPoint x="520" y="350" />
     </Array>
   </mxGeometry>
 </mxCell>
@@ -91,14 +45,12 @@ Every edge `mxCell` needs a `<mxGeometry relative="1" as="geometry" />` child; s
 
 **Edge style rules:**
 - **Animated connectors:** add `flowAnimation=1;` to any edge style to show a moving dot animation along the arrow. Animated in the editor — ideal for data-flow and pipeline diagrams. Example: `style="edgeStyle=orthogonalEdgeStyle;flowAnimation=1;rounded=1;..."`
-- **Always** include `rounded=1;orthogonalLoop=1;jettySize=auto` — these enable smart routing that avoids overlaps
+- Other options: `curved=1;`, `endArrow=none;`, `endArrow=open;` / `endArrow=classicThin;`, `dashed=1;dashPattern=8 8;`, `labelBackgroundColor=#ffffff;`.
 - Pin `exitX/exitY/entryX/entryY` on every edge when a node has 2+ connections — distributes lines across the shape perimeter: pick the side facing each peer and spread that side's edges over even slots, so they don't stack or cross at the boundary
 - Add `<Array as="points">` waypoints when an edge must detour around an intermediate shape
 - **Leave room for arrowheads:** the final straight segment between the last bend and the target shape must be ≥20px long. If too short, the arrowhead overlaps the bend and looks broken. Fix by increasing node spacing or adding explicit waypoints
 
 ### Distributing connections on a shape
-
-When multiple edges connect to the same shape, assign different entry/exit points to prevent stacking:
 
 | Position | exitX/entryX | exitY/entryY | Use when |
 |----------|-------------|-------------|----------|
@@ -111,37 +63,35 @@ When multiple edges connect to the same shape, assign different entry/exit point
 
 **Rule:** if a shape has N connections on one side, space them evenly (e.g., 3 connections on bottom → exitX = 0.25, 0.5, 0.75)
 
-### Color palette (fillColor / strokeColor)
-
-*Default palette when no style preset overrides it (see `style-presets.md`).*
-
-| Color name | fillColor | strokeColor | Use for |
-|-----------|-----------|-------------|---------|
-| Blue | `#dae8fc` | `#6c8ebf` | services, clients |
-| Green | `#d5e8d4` | `#82b366` | success, databases |
-| Yellow | `#fff2cc` | `#d6b656` | queues, decisions |
-| Orange | `#ffe6cc` | `#d79b00` | gateways, APIs |
-| Red/Pink | `#f8cecc` | `#b85450` | errors, alerts |
-| Grey | `#f5f5f5` | `#666666` | external/neutral |
-| Purple | `#e1d5e7` | `#9673a6` | security, auth |
-
 ### Legend (auto-generate from the palette)
 
-When a diagram uses 3+ semantic colors, add a legend so the color coding is self-explanatory. Generate it mechanically from the roles actually present — never invent legend entries that aren't in the diagram:
+For 3+ semantic colors, include only roles present.
 
 ```xml
 <mxCell id="legend" value="Legend" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#666666;verticalAlign=top;fontStyle=1;" vertex="1" parent="1">
-  <mxGeometry x="40" y="720" width="180" height="110" as="geometry"/>
+  <mxGeometry x="40" y="890" width="180" height="102" as="geometry"/>
 </mxCell>
 <mxCell id="leg1" value="" style="rounded=0;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="legend">
-  <mxGeometry x="10" y="30" width="30" height="16" as="geometry"/>
+  <mxGeometry x="10" y="34" width="30" height="16" as="geometry"/>
 </mxCell>
 <mxCell id="leg1t" value="Service" style="text;html=1;align=left;verticalAlign=middle;" vertex="1" parent="legend">
-  <mxGeometry x="50" y="28" width="120" height="20" as="geometry"/>
+  <mxGeometry x="50" y="32" width="120" height="20" as="geometry"/>
+</mxCell>
+<mxCell id="leg2" style="rounded=0;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="legend">
+  <mxGeometry x="10" y="58" width="30" height="16" as="geometry"/>
+</mxCell>
+<mxCell id="leg2t" value="Database" style="text;html=1;align=left;verticalAlign=middle;" vertex="1" parent="legend">
+  <mxGeometry x="50" y="56" width="120" height="20" as="geometry"/>
+</mxCell>
+<mxCell id="leg3" style="rounded=0;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="legend">
+  <mxGeometry x="10" y="82" width="30" height="16" as="geometry"/>
+</mxCell>
+<mxCell id="leg3t" value="Decision" style="text;html=1;align=left;verticalAlign=middle;" vertex="1" parent="legend">
+  <mxGeometry x="50" y="80" width="120" height="20" as="geometry"/>
 </mxCell>
 ```
 
-Rules: swatch colors come from the active palette (preset or the table above) with the **role name** as the label (Service, Database, Queue, …); height = `30 + 24 × rows`; the legend is a container (`parent="legend"`, relative coordinates); skip it entirely for single-color diagrams.
+Rules: swatch colors come from the active palette (preset or the XML basics) with the **role name** as the label (Service, Database, Queue, …); height = `30 + 24 × rows`; the legend is a container (`parent="legend"`, relative coordinates); skip it entirely for single-color diagrams.
 
 ### Layout tips
 
@@ -155,22 +105,20 @@ Rules: swatch colors come from the active palette (preset or the table above) wi
 
 **Routing corridors:** between shape rows/columns, leave an extra ~80px empty corridor where edges can route without crossing shapes. Never place a shape in a gap that edges need to traverse.
 
-**Grid alignment:** snap all `x`, `y`, `width`, `height` values to **multiples of 10** — this ensures shapes align cleanly on draw.io's default grid and makes manual editing easier.
+**Grid alignment:** snap main node positions and sizes to multiples of 10.
 
-**General rules:**
-- Plan a grid before assigning x/y coordinates — sketch node positions on paper/mentally first
+**Layout defaults:**
+- Plan a grid before assigning x/y coordinates
 - Group related nodes in the same horizontal or vertical band
 - Use `swimlane` cells for logical grouping with visible borders
-- Place heavily-connected "hub" nodes centrally so edges radiate outward instead of crossing
+- Place heavily-connected "hub" nodes centrally with satellites around them so short edges radiate outward instead of crossing
 - To force straight vertical connections, pin entry/exit points explicitly on edges:
   `exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0`
-- Always center-align a child node under its parent (same center x) to avoid diagonal routing
-- **Event bus pattern**: place Kafka/bus nodes in the **center of the service row**, not below — services on either side can reach it with short horizontal arrows (`exitX=1` left side, `exitX=0` right side), eliminating all line crossings
-- Horizontal connections (`exitX=1` or `exitX=0`) never cross vertical nodes in the same row; use them for peer-to-peer and publish connections
+- Center a single child below its parent. Distribute multiple children evenly.
+- Prefer a central event bus in the service row and horizontal peer connections where they reduce crossings.
 
 **Avoiding edge-shape overlap:**
-- Before finalizing coordinates, trace each edge path mentally — if it must cross an unrelated shape, either move the shape or add waypoints
-- For tree/hierarchical layouts: assign nodes to layers (rows), connect only between adjacent layers to minimize crossings
-- For star/hub layouts: place the hub center, satellites around it — edges stay short and radial
+- Aim to avoid crossings. Check every edge for occlusion by unrelated shapes and adjust positions or waypoints as needed.
+- For tree/hierarchical layouts: assign nodes to layers (rows) to minimize crossings
 - When an edge must span multiple rows/columns, route it along the outer corridor, not through the middle of the diagram
 

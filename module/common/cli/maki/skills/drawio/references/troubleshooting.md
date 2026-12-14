@@ -4,13 +4,10 @@ Structural errors (root cells, IDs, references, self-closing edges, comments) ar
 
 | Symptom | Fix |
 |---------|-----|
-| Label shows raw entities or markup | Add `html=1` to the cell style |
-| Literal `\n` in a label | Use `&#xa;` inside `value` |
-| Broken text around `&`, `<`, `>`, `"` | Escape as `&amp;` `&lt;` `&gt;` `&quot;` |
-| Shape renders as a blank box | Guessed `shape=mxgraph.*` name; replace with a style from `shapes.md` |
-| Overlapping shapes | Use the spacing table in `xml-authoring.md`; leave routing corridors |
-| Edges cross shapes | Add waypoints, distribute entry/exit points, or increase spacing |
-| Arrowhead overlaps a bend | Make the final segment ≥20px: more spacing or waypoints |
+| Raw markup, broken text or literal `\n` | Check label formatting in the skill’s XML basics |
+| Blank box | Replace unknown stencils using the workflow’s shape lookup |
+| Overlapping shapes | See Layout tips in `xml-authoring.md` |
+| Edges cross shapes or arrowheads overlap bends | See Connector routing in `xml-authoring.md` |
 | URL opens an empty diagram | The `#create=…` fragment was cut at `#` or `&` by a shell; pass the URL verbatim |
 | Hand-built URL fails on CJK/emoji ("URI malformed") | Regenerate with `encode_url.py` |
 

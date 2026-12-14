@@ -1,6 +1,6 @@
 # Architecture
 
-Applies when changing or evaluating a responsibility, contract (including dependency direction), representation, or lifecycle/ownership boundary. Use logical roles, not mandatory physical layers, and keep a different suitable existing architecture.
+Use logical roles, not mandatory physical layers, and keep a different suitable existing architecture.
 
 ## Design from execution paths
 
@@ -24,7 +24,7 @@ Applies when changing or evaluating a responsibility, contract (including depend
 
 - Module dependencies are one-way: the static import graph forms layers with no cycles, upward imports, or imports between sibling modules of a layer — check this first. List the graph from the toolchain (for example `go list -f '{{.ImportPath}} {{.Imports}}' ./...`).
 - When a module needs a peer's or higher layer's behavior, the consumer declares the narrow contract and the composition root injects the implementation, or the shared piece moves down. Importing a sibling only for its interface type, or giving an entry the raw persistence handle to bypass services, is still a dependency.
-- Once layering is settled, encode it in lint (Go `depguard`, Biome/ESLint `noRestrictedImports`) and prove each rule with a temporary violating import. Check prefix semantics so a rule for one package does not silently cover or miss its subpackages.
+- Once layering is settled, check lint coverage and subpackage prefix semantics. In design or review, recommend missing rules. Only when authorized to edit lint config, encode boundaries (Go `depguard`, Biome/ESLint `noRestrictedImports`) and prove each rule with a temporary violating import.
 - Business code depends on capability contracts; adapters implement them. Distinguish static imports from runtime calls and label diagrams accordingly; do not infer a reversed static dependency from callbacks or injected execution.
 
 ```text
@@ -54,11 +54,9 @@ entry → workflow → domain operations
 ## Ownership, time, and failures
 
 - Make ownership of mutation, persistence, normalization, lifecycle, retries, initialization, cleanup, and error translation explicit. Prefer explicit data flow over hidden globals, implicit mutation, ambient configuration, and shared mutable state; pass only what the consumer needs.
-- Read the current time from the injected clock once per workflow and use that value throughout; workflows, adapters, and entities never read system time (`Date.now`, `new Date()`) for a business value.
+- For each decision needing a consistent time snapshot, read the injected clock once. Re-read after waits or when entering a new phase. Never read system time directly (`Date.now`, `new Date()`) for business values.
 - Preserve failure information until a boundary intentionally reduces it. Distinguish domain/capability failures, defects, programmer errors, cancellation, and infrastructure failures where behavior depends on it. Translate SDK failures at the adapter boundary.
-- Make retried, replayed, or resumed operations idempotent with explicit keys, upserts, or state transitions. A dedupe record written in the same transaction as the effect adds nothing; for sequential steps guard with existing state such as `count == index` (apply), `count > index` (already applied), `count < index` (error). Writing absolute values is not enough when the effect also touches state the user can change between attempts.
-- For recurring scheduled work, store the next due instant as runtime state, computed on save and advanced from the current time (not the previous due instant) in the transaction that finishes a run, and compare `due <= now`; do not match wall-clock text on each tick or derive due work from a last-run record.
-- For durable background work, the stored schedule is the queue (no in-memory queue or dedupe set). A worker claims one due item by inserting a `running` attempt record in the same transaction that checks none is running; it finishes by matching its own ID and `running` status and sets the next due time in that transaction. Keep `running` in the attempt record so manual runs lock the same way. A database failure while claiming or finishing is fatal (log and exit, no retry); startup marks leftover `running` attempts interrupted, not counted as failures. Runtime aggregates (last success, consecutive failures, last error) may live in the runtime state record, updated in the finishing transaction.
+- Make retried, replayed, or resumed operations idempotent with explicit keys, upserts, or state transitions. When existing state tells whether a step ran, omit a separate dedupe table. For sequential steps, guard with `count == index` (apply), `count > index` (already applied), `count < index` (error). Absolute writes alone cannot protect state the user can change between attempts.
 
 ## Physical structure
 

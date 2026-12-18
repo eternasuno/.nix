@@ -15,3 +15,8 @@ maki.setup({
     },
   },
 })
+
+maki.api.set_slot("agent.compact", function(prev, req, ctx)
+  req.mode = "fork"
+  return prev(req, ctx)
+end)
